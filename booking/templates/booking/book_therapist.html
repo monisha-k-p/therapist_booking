@@ -1,0 +1,44 @@
+{% extends 'booking/base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Book Therapist{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="text-center mb-4">Book a Therapist</h2>
+
+            <!-- SUCCESS POPUP -->
+            {% if show_popup %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                You have successfully registered for the therapist for an appointment.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            <!-- Booking Form -->
+            <form method="POST" class="border p-4 rounded shadow-sm bg-light">
+                {% csrf_token %}
+
+                {# Loop through all form fields except 'therapist' #}
+                {% for field in form %}
+                    {% if field.name != 'therapist' %}
+                        <div class="mb-3">
+                            {{ field.label_tag }}
+                            {{ field|add_class:"form-control" }}
+                            {% for error in field.errors %}
+                                <div class="text-danger">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary w-50">Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

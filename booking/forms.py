@@ -17,4 +17,12 @@ class PatientForm(forms.ModelForm):
 class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking
-        fields = '__all__'
+        fields = ['therapist', 'patient', 'appointment_date', 'appointment_time', 'message', 'status']
+        widgets = {
+            'therapist': forms.Select(attrs={'class': 'form-control'}),  # Add this line
+            'patient': forms.Select(attrs={'class': 'form-control'}),
+            'appointment_date': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
+            'appointment_time': forms.TimeInput(attrs={'type': 'time', 'class': 'form-control'}),
+            'message': forms.Textarea(attrs={'class': 'form-control'}),
+            'status': forms.Select(attrs={'class': 'form-control'}),
+        }

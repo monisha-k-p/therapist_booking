@@ -1,0 +1,57 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Therapist List</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">Therapist Booking</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'therapist_list' %}">Book Therapist</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'booking_list' %}">My Bookings</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <h2 class="mb-4 text-center">Available Therapists</h2>
+
+        {% if therapists %}
+            <div class="row">
+                {% for therapist in therapists %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-lg">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ therapist.name }}</h5>
+                                <p class="card-text">
+                                    <strong>Specialization:</strong> {{ therapist.specialization }} <br>
+                                    <strong>Email:</strong> {{ therapist.email }} <br>
+                                    <strong>Phone:</strong> {{ therapist.phone }}
+                                </p>
+                                <a href="{% url 'book_therapist' therapist.id %}" class="btn btn-primary w-100">
+                                    Book Appointment
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center">No therapists available at the moment.</div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

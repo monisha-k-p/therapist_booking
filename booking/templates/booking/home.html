@@ -1,22 +1,38 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Therapists</title>
-</head>
-<body>
-    <h1>All Therapists</h1>
-    <a href="{% url 'register_therapist' %}">Register New Therapist</a> |
-    <a href="{% url 'register_patient' %}">Register New Patient</a>
-    <ul>
-        {% for therapist in therapists %}
-            <li>
-                {{ therapist.name }} - {{ therapist.specialty }} - {{ therapist.email }} - {{ therapist.phone }} 
-                - Charges: {{ therapist.charges }} - Gender: {{ therapist.get_gender_display }}
-                - Hospital: {{ therapist.hospital_name }} - Available: {{ therapist.available_from }} to {{ therapist.available_to }}
-            </li>
-        {% empty %}
-            <li>No therapists registered yet.</li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+{% extends 'booking/base.html' %}
+{% load static %}
+
+{% block title %}Home - MyCare Hospital{% endblock %}
+
+{% block content %}
+<div style="background: url('{% static "images/hospital_bg.jpg" %}') no-repeat center center/cover; min-height:100vh;">
+    
+    <!-- Dark overlay -->
+    <div style="background: rgba(0,0,0,0.6); min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; padding:50px;">
+
+        <!-- Welcome Section -->
+        <h1 style="color:white; font-size:3rem; font-weight:bold; margin-bottom:20px;">
+            Welcome to My Care Hospital
+        </h1>
+        <p style="color:white; font-size:1.3rem; max-width:700px; margin-bottom:40px;">
+            Your health, our priority. At My Care Hospital, we provide trusted doctors, 
+            modern facilities, and 24/7 care for you and your loved ones.
+        </p>
+
+        <!-- Advertisement Section -->
+        <div style="background:white; color:black; padding:20px; border-radius:12px; max-width:600px; box-shadow:0 4px 12px rgba(0,0,0,0.3); margin-bottom:30px;">
+            <h3 style="margin-bottom:10px;">Special Announcement 🎉</h3>
+            <p>Free health check-up camp this Sunday! Book your appointment today.</p>
+        </div>
+
+        <!-- Buttons -->
+        <div>
+            
+            <!-- Inside home.html -->
+<a href="{% url 'therapist_list' %}" class="btn btn-primary">Book Therapist</a>
+
+            
+        </div>
+
+    </div>
+</div>
+{% endblock %}
